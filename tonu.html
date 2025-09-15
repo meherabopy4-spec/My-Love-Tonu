@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>You are my love Tonu</title>
+    <style>
+        /* Reset & Base */
+        * {margin:0; padding:0; box-sizing:border-box;}
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(to right, #ff9a9e, #fad0c4);
+            overflow-x: hidden;
+        }
+        a {text-decoration:none; color:inherit;}
+
+        /* Header & Navigation */
+        header {
+            position: fixed;
+            width: 100%;
+            top:0;
+            left:0;
+            background: rgba(255,255,255,0.8);
+            backdrop-filter: blur(10px);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 50px;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        nav a {
+            margin-left: 30px;
+            font-weight: bold;
+            font-size: 18px;
+            transition: 0.3s;
+        }
+        nav a:hover {color: #ff6a88;}
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: #fff;
+            animation: bgFade 20s infinite alternate;
+        }
+        .hero h1 {
+            font-size: 60px;
+            margin-bottom: 20px;
+            animation: fadeInDown 2s ease;
+        }
+        .hero p {
+            font-size: 24px;
+            animation: fadeInUp 2s ease;
+        }
+        .hero button {
+            margin-top: 30px;
+            padding: 15px 30px;
+            font-size: 20px;
+            background: #ff6a88;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: 0.3s;
+            color: #fff;
+        }
+        .hero button:hover {
+            transform: scale(1.1);
+            background: #ff3d6a;
+        }
+
+        @keyframes bgFade {
+            0% {background: linear-gradient(to right, #ff9a9e, #fad0c4);}
+            50% {background: linear-gradient(to right, #a18cd1, #fbc2eb);}
+            100% {background: linear-gradient(to right, #fad0c4, #ffd1ff);}
+        }
+        @keyframes fadeInDown {
+            0% {opacity: 0; transform: translateY(-50px);}
+            100% {opacity:1; transform: translateY(0);}
+        }
+        @keyframes fadeInUp {
+            0% {opacity: 0; transform: translateY(50px);}
+            100% {opacity:1; transform: translateY(0);}
+        }
+
+        /* Section Styling */
+        section {
+            padding: 100px 50px;
+        }
+        .about, .gallery, .quotes {
+            text-align: center;
+        }
+        .about h2, .gallery h2, .quotes h2 {
+            font-size: 40px;
+            margin-bottom: 30px;
+            color: #333;
+        }
+        .about p {
+            font-size: 20px;
+            max-width: 800px;
+            margin: auto;
+            line-height: 1.6;
+            color: #555;
+        }
+
+        /* Gallery */
+        .gallery-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+        }
+        .gallery-container img {
+            width: 250px;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 20px;
+            transition: transform 0.3s;
+        }
+        .gallery-container img:hover {
+            transform: scale(1.1);
+        }
+
+        /* Quotes */
+        .quote-box {
+            margin-top: 40px;
+            font-size: 24px;
+            font-style: italic;
+            color: #ff6a88;
+            min-height: 60px;
+        }
+
+        /* Footer */
+        footer {
+            background: #333;
+            color: #fff;
+            text-align: center;
+            padding: 50px 20px;
+        }
+        footer p {
+            font-size: 18px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">Tonu 💖</div>
+        <nav>
+            <a href="#hero">Home</a>
+            <a href="#about">About</a>
+            <a href="#gallery">Gallery</a>
+            <a href="#quotes">Quotes</a>
+        </nav>
+    </header>
+
+    <section class="hero" id="hero">
+        <h1 id="dynamicText">You are my love Tonu 💖</h1>
+        <p>Every moment with you is magical!</p>
+        <button onclick="changeMessage()">Click for surprise</button>
+    </section>
+
+    <section class="about" id="about">
+        <h2>About Tonu</h2>
+        <p>Tonu is amazing, beautiful, and has the most wonderful smile. This page is built to show how special Tonu is, with animations, colors, and interactive elements to impress!</p>
+    </section>
+
+    <section class="gallery" id="gallery">
+        <h2>Gallery</h2>
+        <div class="gallery-container">
+            <img src="https://picsum.photos/250?random=1" alt="Tonu Image">
+            <img src="https://picsum.photos/250?random=2" alt="Tonu Image">
+            <img src="https://picsum.photos/250?random=3" alt="Tonu Image">
+            <img src="https://picsum.photos/250?random=4" alt="Tonu Image">
+        </div>
+    </section>
+
+    <section class="quotes" id="quotes">
+        <h2>Dynamic Quotes</h2>
+        <div class="quote-box" id="quoteBox">Click the button above to see a message!</div>
+        <button onclick="newQuote()" style="margin-top:20px; padding:10px 20px; font-size:18px; border-radius:10px; border:none; background:#ff6a88; color:white; cursor:pointer;">New Quote</button>
+    </section>
+
+    <footer>
+        <p>Made with ❤️ for Tonu</p>
+    </footer>
+
+    <script>
+        // Dynamic Hero Text
+        const texts = [
+            'You are my love Tonu 💖',
+            'Tonu, you make my day brighter 🌞',
+            'Forever in my heart, Tonu 💘',
+            'Tonu, you are my sunshine 🌸'
+        ];
+        let index = 0;
+        function changeMessage() {
+            index = (index + 1) % texts.length;
+            document.getElementById('dynamicText').innerText = texts[index];
+        }
+
+        // Random Quotes
+        const quotes = [
+            'Every love story is beautiful, but ours is my favorite.',
+            'You are my today and all of my tomorrows.',
+            'With you, I am home.',
+            'I fall in love with you more every day.',
+            'You are my favorite notification.'
+        ];
+        function newQuote() {
+            const randomIndex = Math.floor(Math.random() * quotes.length);
+            document.getElementById('quoteBox').innerText = quotes[randomIndex];
+        }
+    </script>
+</body>
+</html>
